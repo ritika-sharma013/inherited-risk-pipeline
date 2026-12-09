@@ -47,5 +47,16 @@ reading the reply
 handling errors
 
 
+Day -3 
+"urllib3"  →  get_pypi_data("urllib3")  →  find_github_repo(...)  →  ("urllib3", "urllib3")  →  Scorecard
+
+DEPENDENCY TREE :-  
+Project A  (requests)
+├── B1  (urllib3)    → find its GitHub repo → get its score
+├── B2  (idna)       → find its GitHub repo → get its score
+├── B3  (certifi)    → find its GitHub repo → get its score
+└── B4  (charset_normalizer) → ...
+
+
 
 
