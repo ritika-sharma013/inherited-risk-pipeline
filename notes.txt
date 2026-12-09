@@ -1,0 +1,51 @@
+Day 1 ->
+
+Aim of this project ? 
+-> To check whether good projects depend on bad packages on not. 
+
+1.Basically, some softwares looks safe, but they are built from parts which means using different 
+softwares that are not safe. This project measures how often that happens. 
+
+For instance :- A restaurant has a spotless kitchen, but buys its vegetables from a dirty farm. 
+The restaurant looks safe, but the food isn't. The project checks how many "clean restaurants" depend on "dirty farms."
+
+We ask three questions :- 1. which security checks the fail most often ? 
+For example, many projects may not protect their main branch. 
+
+2. Do good-scoring projects still depend on bad ones? 
+This is the "clean restaurant, dirty farm" question.
+
+3. Do many projects depend on the same few weak packages? 
+If so, fixing those few helps everyone.
+
+OBJECTIVE -> Day 1 objective: Given a GitHub repository, fetch its security score. 
+That means, if I'm providing github owner and that repo, it will give me the score. 
+
+>psf/requests is the official GitHub repository for Python’s popular requests 
+HTTP library, maintained under the Python Software Foundation (PSF).
+Simple HTTP method -> requests.get(), requests.post(), requests.put(), requests.delete()
+
+Day 2 -> 
+OBJECTIVE -> In this code, we are fetching information of a package in python. 
+Basically, the scorecard that we created had two things :-> psf and request. That means, we need to have psf and request both in order to get the score.
+
+Now, python library PyPI only supports package which is accessed by request. That means, it can only give detail about the request but not the "psf", ie. owneer.
+
+For that, we created a function called "find the github repo". 
+
+Working pipeline -> Once the PyPI is called & the detail for a particular python is fetched, 
+
+
+Package -> ready-made tool/code which we borrow.
+Brute force: write everything yourself
+
+Say you want to call a website from Python. You would have to write the code for:
+
+opening a network connection
+sending the request in the right format
+reading the reply
+handling errors
+
+
+
+
