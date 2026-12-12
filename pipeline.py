@@ -1,4 +1,5 @@
 import csv       # built into Python: writes spreadsheet-style CSV files
+import sys
 import time      # built into Python: lets us pause between requests
 import requests  # needed here only to catch network errors
 
@@ -19,7 +20,8 @@ def analyse_package(name):
     # 1. PyPI: get the package's details
     data = get_pypi_data(name)
     version = data["info"]["version"]   # latest version, e.g. "2.32.3"
-    repo = find_github_repo(data)       # ("psf", "requests") or None
+    repo = find_github_repo(data)  
+    deps = get_dependencies(data)       # ("psf", "requests") or None
 
    
        # 2b. Check each dependency's Scorecard score
@@ -78,22 +80,28 @@ def save_csv(rows, filename="results.csv"):
         writer.writeheader()       # first line: package,version,github_repo,...
         writer.writerows(rows)     # one line per package
 
-    if __name__ == "__main__":
-     rows = []
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        packages_to_run = sys.argv[1:]       # names typed after "python pipeline.py"
+        output_file = "custom_results.csv"
+    else:
+        packages_to_run = PACKAGES           # nothing typed: use the default list
+        output_file = "results.csv"
 
-    for name in PACKAGES:
+    rows = []
+
+    for name in packages_to_run:
         print(f"Analysing {name}...")
         try:
             row = analyse_package(name)
             rows.append(row)
             print(f"  repo={row['github_repo']}  score={row['scorecard_score']}  "
-                  f"deps={row['num_dependencies']}  vulns={row['num_vulns']}")
+                  f"weakest_dep={row['weakest_dep_score']}  vulns={row['num_vulns']}")
         except requests.RequestException as e:
-            # If one package fails (network error, typo in the name),
-            # print the problem and continue with the next one
             print(f"  FAILED: {e}")
 
-        time.sleep(1)   # wait 1 second so we don't flood the APIs
+        time.sleep(1)
 
-    save_csv(rows)
-    print(f"\nSaved {len(rows)} rows to results.csv")
+    if rows:
+        save_csv(rows, output_file)
+        print(f"\nSaved {len(rows)} rows to {output_file}")
