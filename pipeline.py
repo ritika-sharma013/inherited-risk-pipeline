@@ -14,7 +14,13 @@ from scorecard_fetch import get_scorecard
 from osv_check import get_vulns
 
 # The 5 packages we'll study (this is your "sample")
-PACKAGES = ["requests", "flask", "numpy", "six", "click"]
+# category -> list of package names
+PACKAGES_BY_CATEGORY = {
+    "web": ["requests", "flask", "django", "fastapi", "aiohttp", "httpx"],
+    "data": ["numpy", "pandas", "scipy", "matplotlib", "scikit-learn"],
+    "dev tools": ["pytest", "click", "rich", "black", "pydantic", "jinja2"],
+    "utilities": ["six", "python-dateutil", "pyyaml", "tqdm", "certifi", "idna", "packaging", "attrs"],
+}
 
 
 def get_dep_score(dep):
@@ -128,29 +134,32 @@ def analyse_package(name):
     }
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        packages_to_run = sys.argv[1:]  
+       if len(sys.argv) > 1:
+        # names typed in the terminal: we don't know their category
+        packages_to_run = [("custom", name) for name in sys.argv[1:]]
         stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
         output_file = f"custom_results_{stamp}.csv"
-    else:
-        packages_to_run = PACKAGES           # nothing typed: use the default list
+       else:
+        packages_to_run = []                                  # start with an empty list
+        for category, names in PACKAGES_BY_CATEGORY.items():  # go through each category
+            for name in names:                                # then each package in it
+                packages_to_run.append((category, name))      # store the pair
         output_file = "results.csv"
 
-    rows = []
+       rows = []
 
-    for name in packages_to_run:
+for category, name in packages_to_run:      # each item is a (category, name) pair
         print(f"Analysing {name}...")
         try:
             row = analyse_package(name)
+            row["category"] = category          # add the new column to this row
             rows.append(row)
-            print(f"  repo={row['github_repo']}  score={row['scorecard_score']}  "
-                  f"weakest_dep={row['weakest_dep_score']}  vulns={row['num_vulns']}")
         except requests.RequestException as e:
             print(f"  FAILED: {e}")
 
         time.sleep(1)
 
-    if rows:
+if rows:
         save_csv(rows, output_file)
         print(f"\nSaved {len(rows)} rows to {output_file}")
 
