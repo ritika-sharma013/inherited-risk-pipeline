@@ -1,0 +1,6 @@
+package,version,github_repo,scorecard_score,num_dependencies,dependencies,num_vulns,missing_data,weakest_dep_score
+requests,2.34.2,psf/requests,7.7,4,charset_normalizer;idna;urllib3;certifi,0,False,8.7
+flask,3.1.3,pallets/flask,7.1,7,blinker;click;importlib-metadata;itsdangerous;jinja2;markupsafe;werkzeug,0,False,5.4
+numpy,2.5.5,numpy/numpy,8.8,0,,0,False,
+six,1.17.0,benjaminp/six,3.7,0,,0,False,
+click,8.5.1,pallets/click,7.3,0,,0,False,

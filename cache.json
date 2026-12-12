@@ -1,0 +1,13 @@
+{
+  "blinker": null,
+  "charset_normalizer": 9,
+  "idna": 8.7,
+  "urllib3": 8.7,
+  "certifi": null,
+  "click": 7.3,
+  "importlib-metadata": 5.5,
+  "itsdangerous": 5.4,
+  "jinja2": null,
+  "markupsafe": 7.3,
+  "werkzeug": 6
+}

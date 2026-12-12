@@ -58,5 +58,16 @@ Project A  (requests)
 └── B4  (charset_normalizer) → ...
 
 
+Dependency can meant 2 things :- 1. it has genuinely no dependency or 2. It has missing data 
+If num_dependencies is 0, it truly has none.
+If it's 1 or more, and weakest_dep_score is empty,
+then Scorecard had no score for its dependency. 
+That's real missing data.
 
+Rules for checking score :- 
+The name must match PyPI exactly. pyyaml works, but yaml doesn't. A wrong name shows FAILED with a 404.
+It needs a GitHub link. If the package doesn't list one on PyPI, you'll see an empty github_repo and no score. That's a missing-data case.
+It needs a Scorecard score. Small or less popular repos may not have one.
+custom_results.csv is overwritten each time you run it. If you want to keep a result, copy or rename the file first.
+Packages with many dependencies take longer. Each dependency is looked up one by one, so something like django can take a minute or two.
 
