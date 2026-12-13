@@ -82,31 +82,26 @@ def analyse_package(name):
 
    
        # 2b. Check each dependency's Scorecard score
-    dep_scores = []                         # collects the scores we manage to find
+    dep_scores = []                         # will hold pairs like (5.4, "urllib3")
 
     for dep in deps:
-        result = get_dep_score(dep)        # uses the cache when possible
-        if result is not None:
-            dep_scores.append(result)
         try:
-            dep_data = get_pypi_data(dep)           # PyPI details of the dependency
-            dep_repo = find_github_repo(dep_data)   # ("owner", "repo") or None
-
-            if dep_repo is not None:
-                dep_owner, dep_repo_name = dep_repo  # unpack the dependency's OWN pair
-                dep_scorecard = get_scorecard(dep_owner, dep_repo_name)
-
-                if dep_scorecard is not None:
-                    dep_scores.append(dep_scorecard["score"])   # keep the score
+            result = get_dep_score(dep)     # uses the cache when possible
+            if result is not None:
+                dep_scores.append((result, dep))   # keep the score AND the name
         except requests.RequestException:
-            pass                            # skip this dependency if the lookup fails
+            pass                            # skip this dependency if the lookup fails                            # skip this dependency if the lookup fails
 
-        save_cache(CACHE)
+    if dep_scores:
+        weakest = min(dep_scores)           # lowest score; the pair keeps its name
+        weakest_dep_score = weakest[0]      # e.g. 5.4
+        weakest_dep_name = weakest[1]       # e.g. "urllib3"
+    else:
+        weakest_dep_score = None
+        weakest_dep_name = ""
 
                          
-    # lowest score among dependencies; None if we found no scores at all
-    weakest_dep_score = min(dep_scores) if dep_scores else None         
-
+        save_cache(CACHE)
 
 
     # 2. Scorecard: only possible if we found a GitHub repo
@@ -131,7 +126,9 @@ def analyse_package(name):
         "num_vulns": len(vulns),
         "missing_data": score is None,    # True if we couldn't get a score
         "weakest_dep_score": weakest_dep_score,
+        "weakest_dep_name": weakest_dep_name,
     }
+
 
 if __name__ == "__main__":
        if len(sys.argv) > 1:
