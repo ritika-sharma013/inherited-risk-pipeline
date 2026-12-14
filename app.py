@@ -4,9 +4,6 @@ import requests                         # needed to catch network errors
 # Borrow your work from pipeline.py (the "__main__" door keeps the loop from running)
 from pipeline import analyse_package, save_cache, CACHE
 
-
-
-
 def show(value):
     """Show 'n/a' instead of None when a score is missing."""
     return "n/a" if value is None else value

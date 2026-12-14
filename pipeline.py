@@ -131,21 +131,21 @@ def analyse_package(name):
 
 
 if __name__ == "__main__":
-       if len(sys.argv) > 1:
+    if len(sys.argv) > 1:
         # names typed in the terminal: we don't know their category
         packages_to_run = [("custom", name) for name in sys.argv[1:]]
         stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
         output_file = f"custom_results_{stamp}.csv"
-       else:
+    else:
         packages_to_run = []                                  # start with an empty list
         for category, names in PACKAGES_BY_CATEGORY.items():  # go through each category
             for name in names:                                # then each package in it
                 packages_to_run.append((category, name))      # store the pair
         output_file = "results.csv"
 
-       rows = []
+    rows = []
 
-for category, name in packages_to_run:      # each item is a (category, name) pair
+    for category, name in packages_to_run:      # each item is a (category, name) pair
         print(f"Analysing {name}...")
         try:
             row = analyse_package(name)
@@ -156,7 +156,7 @@ for category, name in packages_to_run:      # each item is a (category, name) pa
 
         time.sleep(1)
 
-if rows:
+    if rows:
         save_csv(rows, output_file)
         print(f"\nSaved {len(rows)} rows to {output_file}")
 
