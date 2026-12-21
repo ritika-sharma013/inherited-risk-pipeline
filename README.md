@@ -100,7 +100,7 @@ One more thing I noticed: a single overall score can hide weak spots. When I ran
 Requires Python 3.1 or newer.
 
 ```bash
-git clone https://github.com/madhavv-xd/inherited-risk-pipeline
+git clone https://github.com/ritika-sharma013/inherited-risk-pipeline
 cd inherited-risk-pipeline
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
